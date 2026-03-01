@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💗</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ffb6c1, #ffc0cb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Kalpler */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  color: rgba(255, 105, 180, 0.7);
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Buton */
+#loveBtn {
+  padding: 16px 28px;
+  font-size: 18px;
+  border: none;
+  border-radius: 40px;
+  background: #ff4f87;
+  color: white;
+  box-shadow: 0 10px 30px rgba(255, 79, 135, 0.5);
+  cursor: pointer;
+  z-index: 10;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#loveBtn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 15px 40px rgba(255, 79, 135, 0.8);
+}
+
+/* Şiir Alanı */
+#poemBox {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #ffdde1, #ee9ca7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1s;
+}
+
+#poemBox.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.poem {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 25px;
+  padding: 30px;
+  color: #7a003c;
+  font-size: 18px;
+  line-height: 1.7;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  animation: fadeUp 1.5s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.poem h1 {
+  font-size: 22px;
+  margin-bottom: 15px;
+  color: #c2185b;
+}
+</style>
+</head>
+
+<body>
+
+<button id="loveBtn">💗 Tıkla</button>
+
+<div id="poemBox">
+  <div class="poem">
+    <h1>💗</h1>
+    <p>
+      Mavi gözlerini çok seviyorum…<br><br>
+
+      Çünkü baktığında<br>
+      dünya susuyor,<br>
+      kalbim konuşmaya başlıyor.<br><br>
+
+      O mavilikte kaybolmak değil bu,<br>
+      tam aksine<br>
+      kendimi bulmak gibi.<br><br>
+
+      Gözlerin;<br>
+      gökyüzünün bile kıskandığı<br>
+      bir huzur.<br><br>
+
+      Ve ben,<br>
+      her bakışında<br>
+      biraz daha seviyorum hayatı.
+    </p>
+  </div>
+</div>
+
+<script>
+// Kalp üretme
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💗";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 10 + "px";
+  heart.style.animationDuration = Math.random() * 5 + 5 + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 10000);
+}
+
+setInterval(createHeart, 300);
+
+// Buton tıklama
+const btn = document.getElementById("loveBtn");
+const poemBox = document.getElementById("poemBox");
+
+btn.addEventListener("click", () => {
+  poemBox.classList.add("active");
+  btn.style.display = "none";
+});
+</script>
+
+</body>
+</html>
